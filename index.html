@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Dearest Bacchhiiii 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+  text-align: center;
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  margin: 20px auto;
+  padding: 25px;
+  border-radius: 25px;
+  box-shadow: 0 0 20px rgba(255,0,100,0.4);
+  max-width: 500px;
+}
+
+h1 {
+  font-size: 2.4em;
+  color: #fff;
+  text-shadow: 1px 1px 5px #ff4d6d;
+}
+
+.quote {
+  font-style: italic;
+  margin: 15px 0;
+  font-size: 1.1em;
+}
+
+.buttons button {
+  padding: 12px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1em;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(255,0,100,0.4);
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #fff;
+  color: #ff4d6d;
+}
+
+.reason {
+  text-align: left;
+  margin-top: 20px;
+  font-size: 1em;
+}
+
+.heart {
+  position: fixed;
+  color: red;
+  font-size: 22px;
+  animation: float 4s linear infinite;
+  user-select: none;
+  z-index: 999;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-800px) rotate(360deg); opacity: 0; }
+}
+
+.hidden {
+  display: none;
+}
+
+.teddy {
+  font-size: 100px;
+  margin-top: 10px;
+  animation: hug 1.5s infinite alternate;
+}
+
+@keyframes hug {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.firework {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>💖 For My Dearest Bacchhiiii 💖</h1>
+
+  <p class="quote">
+    “In a world full of people,<br>
+    you’re my favorite person to be silly with.”
+  </p>
+
+  <h2>Will you be my Valentine? 💘</h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">Yes 💕</button>
+    <button class="yes" onclick="sayYes()">Definitely Yes 😘</button>
+    <button class="no" onclick="sayNo()">I’m already yours 🧸</button>
+  </div>
+
+  <div class="reason">
+    <h3>Why you’re the best 💝</h3>
+    <p>😊 <b>Your Smile:</b> It lights up my darkest days.</p>
+    <p>❤️ <b>Your Heart:</b> The kindest soul I know.</p>
+    <p>✨ <b>Just Being You:</b> “Bacchhiiii” is the most precious person in my world.</p>
+  </div>
+
+  <p style="margin-top:20px;">
+    “Every day feels like Valentine’s Day when I’m with you,<br>
+    but today I just wanted to make it official.” 💖
+  </p>
+
+  <p>— Yours, always 💞</p>
+
+  <div id="teddy" class="hidden">
+    <div class="teddy">🧸💖💖💖</div>
+    <h2>I love youuu Bacchhiiii 💖💖💖</h2>
+  </div>
+</div>
+
+<script>
+function sayYes() {
+  document.getElementById("teddy").classList.remove("hidden");
+  for (let i = 0; i < 50; i++) {
+    createHeart();
+    createFirework();
+  }
+}
+
+// Funny NO messages
+let noMessages = [
+  "Aww 🥺 think again?",
+  "Bacchhiiii pleaseee 💕",
+  "My heart says YES already 😘",
+  "You know you’re mine 🧸💖",
+  "Nooo 💔 don't break me!"
+];
+let noCount = 0;
+
+function sayNo() {
+  alert(noMessages[noCount % noMessages.length]);
+  noCount++;
+}
+
+// Hearts animation
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.bottom = "0px";
+  heart.style.fontSize = (15 + Math.random() * 25) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+
+// Fireworks animation
+function createFirework() {
+  const firework = document.createElement("div");
+  firework.className = "firework";
+  firework.style.left = Math.random() * window.innerWidth + "px";
+  firework.style.bottom = "0px";
+  firework.style.background = `hsl(${Math.random()*360}, 100%, 60%)`;
+  document.body.appendChild(firework);
+
+  let bottom = 0;
+  let interval = setInterval(() => {
+    bottom += Math.random() * 15 + 5;
+    firework.style.bottom = bottom + "px";
+    if (bottom > window.innerHeight) {
+      firework.remove();
+      clearInterval(interval);
+    }
+  }, 30);
+}
+</script>
+
+</body>
+</html>
